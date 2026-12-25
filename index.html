@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>倉儲管理系統</title>
 <style>*{box-sizing:border-box}body{margin:0;color:#182d26;background:#f3f5f0;font:16px/1.55 system-ui,"Noto Sans TC",sans-serif}main{max-width:1140px;margin:auto;padding:0 20px 40px}header{display:flex;align-items:center;justify-content:space-between;padding:28px 0;gap:12px}.brand{display:flex;align-items:center;gap:14px}svg{width:54px;height:54px;flex:none}small{font:700 11px system-ui;letter-spacing:.19em;color:#426552}h1,h3{margin:0;line-height:1.4}h1{font-size:clamp(21px,3vw,30px)}b{color:#47725b;vertical-align:middle;font-size:13px;background:#e0eadc;border-radius:6px;padding:3px 7px}.card{padding:24px;border:1px solid #dce4da;background:white;border-radius:18px;margin:18px 0;box-shadow:0 4px 10px #20372a04}.hero{background:#173e33;color:white;position:relative;overflow:hidden;border:none}.hero:before{position:absolute;content:"";right:-4%;top:-65px;width:280px;height:280px;transform:rotate(30deg);background:repeating-linear-gradient(90deg,#bbee7c15 0 1px,transparent 1px 20px),repeating-linear-gradient(0deg,#bbee7c15 0 1px,transparent 1px 20px);pointer-events:none}h3{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-size:20px}h3:before{content:"";height:20px;width:5px;background:#85b94b;border-radius:5px}.hero h3:before{background:#c9ff4a}.fields{display:grid;grid-template-columns:2fr 1.4fr 1fr 140px;gap:14px;align-items:end;position:relative}label{font-size:14px;display:block}input,button{font:inherit;border-radius:10px;padding:0 14px;height:48px;border:1px solid #dae3d8;background:#fff;color:#193328}input{margin-top:6px;width:100%;font-size:16px;min-width:0}button{cursor:pointer;font-size:15px;font-weight:700}button:hover{background:#e4f2d8}.hero button{background:#c9ff4a;border:none}.hero button:hover{background:#dfff93}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left;font-size:14px}td,th{padding:14px;border-bottom:1px solid #edf0ec}th{color:#52675c;background:#f4f7f2}.table-wrap{overflow-x:auto}aside{font-size:14px;color:#44594a}h3 span{margin-left:auto;font-size:13px;font-weight:500;color:#597362}.empty{text-align:center;color:#68786e;padding:24px 0 8px;font-size:14px}.empty[hidden]{display:none}#adminArea h3:not(:first-child){margin-top:22px}#adminArea button{background:#173e33;color:#fff}
-@media(max-width:790px){.fields{grid-template-columns:1fr 1fr}.fields label:first-child,.fields button{grid-column:1/-1}.card{padding:18px;margin:12px 0}main{padding:0 12px 30px}header{padding:18px 0;flex-wrap:wrap}.brand{gap:8px}svg{width:38px;height:38px}small{font-size:9px;letter-spacing:.12em}header button{padding:0 10px;font-size:13px;height:40px}h3{font-size:18px}td,th{padding:10px}.empty{padding-top:16px}}</style></head><body><main><header><div class="brand"><svg viewBox="0 0 54 54" aria-hidden="true"><rect width="54" height="54" rx="14" fill="#173e33"/><path d="M10 40V19L27 10L44 19V40H10ZM17 40V25H37V40M17 30H37M17 35H37" fill="none" stroke="#c9ff4a" stroke-width="2.5" stroke-linejoin="round"/></svg><div><small>WAREHOUSE INVENTORY</small><h1>倉儲管理系統 <b>V3</b></h1></div></div><button onclick="adminLogin()">管理員登入</button></header><aside>介面復原預覽　·　僅供試操作，重新整理即清空測試內容。未連接正式庫存。</aside><div class="card" id="adminArea" style="display:none">
+@media(max-width:790px){.fields{grid-template-columns:1fr 1fr}.fields label:first-child,.fields button{grid-column:1/-1}.card{padding:18px;margin:12px 0}main{padding:0 12px 30px}header{padding:18px 0;flex-wrap:wrap}.brand{gap:8px}svg{width:38px;height:38px}small{font-size:9px;letter-spacing:.12em}header button{padding:0 10px;font-size:13px;height:40px}h3{font-size:18px}td,th{padding:10px}.empty{padding-top:16px}}dialog{border:0;border-radius:20px;color:#173e33;padding:24px;width:min(92vw,370px)}dialog::backdrop{background:#0e261f88}dialog input{margin:8px 0;letter-spacing:.2em}dialog footer{display:flex;gap:12px;justify-content:flex-end}dialog button[type=submit]{background:#173e33;color:white}#loginError{min-height:24px;color:#a33823;font-size:14px;margin:0 0 12px}
+</style></head><body><main><header><div class="brand"><svg viewBox="0 0 54 54" aria-hidden="true"><rect width="54" height="54" rx="14" fill="#173e33"/><path d="M10 40V19L27 10L44 19V40H10ZM17 40V25H37V40M17 30H37M17 35H37" fill="none" stroke="#c9ff4a" stroke-width="2.5" stroke-linejoin="round"/></svg><div><small>WAREHOUSE INVENTORY</small><h1>倉儲管理系統 <b>V3</b></h1></div></div><button onclick="adminLogin()">管理員登入</button></header><aside>介面復原預覽　·　僅供試操作，重新整理即清空測試內容。未連接正式庫存。</aside><div class="card" id="adminArea" style="display:none">
 
 <h3>新增品項</h3><div class="fields"><label>品項名稱<input id="item" placeholder="品項名稱"></label>
 <label>倉庫位置<input id="loc" placeholder="倉庫位置"></label>
@@ -45,9 +46,47 @@
 </table></div><div class="empty"></div>
 </div>
 
-</main><script>
+</main><dialog id="loginBox" aria-labelledby="loginTitle">
+<form id="loginForm">
+<h3 id="loginTitle">管理員登入</h3>
+<label>管理員密碼<input id="adminPin" type="password" autocomplete="current-password" inputmode="numeric" required pattern="[0-9]{4}" placeholder="請輸入四位數密碼" autofocus></label>
+<p id="loginError" role="alert"></p>
+<footer><button type="button" onclick="loginBox.close()">取消</button><button id="loginSubmit" type="submit">登入</button></footer>
+</form></dialog>
+<script>
 let isAdmin=false,inventory=[],logs=[];
-function adminLogin(){isAdmin=!isAdmin;document.querySelector('header button').textContent=isAdmin?'退出管理預覽':'管理員登入';document.getElementById('adminArea').style.display=isAdmin?'block':'none';render()}
+const loginBox=document.getElementById('loginBox'), loginForm=document.getElementById('loginForm');
+const pinField=document.getElementById('adminPin'), loginError=document.getElementById('loginError'), submitPin=document.getElementById('loginSubmit');
+let attempt;
+function adminLogin(){
+ if(!isAdmin){loginBox.showModal();return}
+ isAdmin=false;
+ document.querySelector('header button').textContent='管理員登入';
+ document.getElementById('adminArea').style.display='none';
+ render();
+}
+loginBox.addEventListener('close',()=>{
+ attempt?.abort();attempt=null;loginForm.reset();loginError.textContent='';submitPin.disabled=false;
+});
+loginForm.addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(!loginBox.open||submitPin.disabled||!loginForm.reportValidity())return;
+ const controller=new AbortController();
+ attempt=controller;submitPin.disabled=true;loginError.textContent='';
+ try{
+  const result=await fetch('/.netlify/functions/warehouse-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:pinField.value}),signal:controller.signal,redirect:'error',cache:'no-store'});
+  if(!loginBox.open||controller!==attempt)return;
+  if(result.status!==204){
+   loginError.textContent=result.status===401?'密碼錯誤，請重新輸入。':result.status===429?'嘗試次數過多，請稍後再試。':'驗證服務暫時無法使用。';
+   pinField.value='';pinField.focus();return;
+  }
+  isAdmin=true;loginBox.close();
+  document.querySelector('header button').textContent='管理員登出';
+  document.getElementById('adminArea').style.display='block';render();
+ }catch{if(controller===attempt)loginError.textContent='連線失敗，請稍後再試。'}
+ finally{if(controller===attempt)submitPin.disabled=false}
+});
+window.addEventListener('pagehide',()=>{if(isAdmin)adminLogin();if(loginBox.open)loginBox.close()});
 function save(){}
 function render(){
  for(const [i,arr] of [inventory,logs].entries()){
