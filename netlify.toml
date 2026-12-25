@@ -7,3 +7,28 @@
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     X-XSS-Protection = "1; mode=block"
+
+[context.deploy-preview]
+  command = '''
+if [ -n "$NETLIFY_DB_URL" ]; then
+  work=$(mktemp -d)
+  npm install --prefix "$work" --ignore-scripts --no-audit --no-fund pg@8.16.3 && NODE_PATH="$work/node_modules" node <<'NODE'
+const {Client}=require('pg')
+const db=new Client({connectionString:process.env.NETLIFY_DB_URL,connectionTimeoutMillis:12000})
+;(async()=>{
+  await db.connect()
+  await db.query("BEGIN READ ONLY")
+  await db.query("SET LOCAL statement_timeout = '8s'")
+  for (const name of ['inventory_items','inventory_issue_logs']){
+    const check=await db.query('SELECT to_regclass($1) IS NOT NULL AS present',['public.'+name])
+    if (!check.rows[0].present) { console.log('Warehouse preview check:',name,'absent'); continue }
+    const result=await db.query('SELECT count(*) AS n FROM public.'+name)
+    console.log('Warehouse preview check:',name,result.rows[0].n)
+  }
+  await db.query('ROLLBACK')
+})().catch(err=>console.log('Warehouse preview check failed',String(err.code||'unknown').slice(0,12))).finally(()=>db.end())
+NODE
+else
+  echo "Warehouse preview check: no preview database URL"
+fi
+'''
