@@ -9,14 +9,14 @@
     X-XSS-Protection = "1; mode=block"
 
 [context.deploy-preview]
+  publish = "preview-dist"
   command = '''
-if [ -n "$NETLIFY_DB_URL" ]; then
-  work=$(mktemp -d)
-  npm install --prefix "$work" --ignore-scripts --no-audit --no-fund pg@8.16.3 && NODE_PATH="$work/node_modules" node <<'NODE'
-const {Client}=require('pg')
-const db=new Client({connectionString:process.env.NETLIFY_DB_URL,connectionTimeoutMillis:12000})
+mkdir -p preview-dist && cp index.html preview-dist/ || exit 1
+node --input-type=module <<'NODE'
+import {getDatabase} from '@netlify/database'
+let db,pool
 ;(async()=>{
-  await db.connect()
+  pool=getDatabase().pool; db=await pool.connect()
   await db.query("BEGIN READ ONLY")
   await db.query("SET LOCAL statement_timeout = '8s'")
   for (const name of ['inventory_items','inventory_issue_logs']){
@@ -26,9 +26,6 @@ const db=new Client({connectionString:process.env.NETLIFY_DB_URL,connectionTimeo
     console.log('Warehouse preview check:',name,result.rows[0].n)
   }
   await db.query('ROLLBACK')
-})().catch(err=>console.log('Warehouse preview check failed',String(err.code||'unknown').slice(0,12))).finally(()=>db.end())
+})().catch(err=>console.log('Warehouse preview check failed',String(err.code||'unknown').slice(0,12))).finally(()=>{db?.release();pool?.end()})
 NODE
-else
-  echo "Warehouse preview check: no preview database URL"
-fi
 '''
