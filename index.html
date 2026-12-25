@@ -4,165 +4,107 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>倉儲管理系統</title>
-<style>
-*{box-sizing:border-box}
-body{font-family:Arial;margin:20px;background:#f5f5f5}
-.card{background:#fff;padding:15px;border-radius:8px;margin-bottom:15px}
-input,button{padding:8px;margin:4px;max-width:100%}
-table{width:100%;border-collapse:collapse;min-width:680px}
-th,td{border:1px solid #ccc;padding:8px;text-align:center}
-th{background:#eee}
-.table-wrap{overflow-x:auto}
-.status{margin:8px 0 0;color:#666;font-size:13px}
-@media (max-width:768px){
- body{margin:10px}
- input,button{width:100%;margin:6px 0}
- .card{padding:12px}
- h2,h3{margin:8px 0}
-}
-</style>
-</head>
-<body>
+<style>*{box-sizing:border-box}body{margin:0;color:#182d26;background:#f3f5f0;font:16px/1.55 system-ui,"Noto Sans TC",sans-serif}main{max-width:1140px;margin:auto;padding:0 20px 40px}header{display:flex;align-items:center;justify-content:space-between;padding:28px 0;gap:12px}.brand{display:flex;align-items:center;gap:14px}svg{width:54px;height:54px;flex:none}small{font:700 11px system-ui;letter-spacing:.19em;color:#426552}h1,h3{margin:0;line-height:1.4}h1{font-size:clamp(21px,3vw,30px)}b{color:#47725b;vertical-align:middle;font-size:13px;background:#e0eadc;border-radius:6px;padding:3px 7px}.card{padding:24px;border:1px solid #dce4da;background:white;border-radius:18px;margin:18px 0;box-shadow:0 4px 10px #20372a04}.hero{background:#173e33;color:white;position:relative;overflow:hidden;border:none}.hero:before{position:absolute;content:"";right:-4%;top:-65px;width:280px;height:280px;transform:rotate(30deg);background:repeating-linear-gradient(90deg,#bbee7c15 0 1px,transparent 1px 20px),repeating-linear-gradient(0deg,#bbee7c15 0 1px,transparent 1px 20px);pointer-events:none}h3{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-size:20px}h3:before{content:"";height:20px;width:5px;background:#85b94b;border-radius:5px}.hero h3:before{background:#c9ff4a}.fields{display:grid;grid-template-columns:2fr 1.4fr 1fr 140px;gap:14px;align-items:end;position:relative}label{font-size:14px;display:block}input,button{font:inherit;border-radius:10px;padding:0 14px;height:48px;border:1px solid #dae3d8;background:#fff;color:#193328}input{margin-top:6px;width:100%;font-size:16px;min-width:0}button{cursor:pointer;font-size:15px;font-weight:700}button:hover{background:#e4f2d8}.hero button{background:#c9ff4a;border:none}.hero button:hover{background:#dfff93}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left;font-size:14px}td,th{padding:14px;border-bottom:1px solid #edf0ec}th{color:#52675c;background:#f4f7f2}.table-wrap{overflow-x:auto}aside{font-size:14px;color:#44594a}h3 span{margin-left:auto;font-size:13px;font-weight:500;color:#597362}.empty{text-align:center;color:#68786e;padding:24px 0 8px;font-size:14px}.empty[hidden]{display:none}#adminArea h3:not(:first-child){margin-top:22px}#adminArea button{background:#173e33;color:#fff}
+@media(max-width:790px){.fields{grid-template-columns:1fr 1fr}.fields label:first-child,.fields button{grid-column:1/-1}.card{padding:18px;margin:12px 0}main{padding:0 12px 30px}header{padding:18px 0;flex-wrap:wrap}.brand{gap:8px}svg{width:38px;height:38px}small{font-size:9px;letter-spacing:.12em}header button{padding:0 10px;font-size:13px;height:40px}h3{font-size:18px}td,th{padding:10px}.empty{padding-top:16px}}dialog{border:0;border-radius:20px;color:#173e33;padding:24px;width:min(92vw,370px)}dialog::backdrop{background:#0e261f88}dialog input{margin:8px 0;letter-spacing:.2em}dialog footer{display:flex;gap:12px;justify-content:flex-end}dialog button[type=submit]{background:#173e33;color:white}#loginError{min-height:24px;color:#a33823;font-size:14px;margin:0 0 12px}
+</style></head><body><main><header><div class="brand"><svg viewBox="0 0 54 54" aria-hidden="true"><rect width="54" height="54" rx="14" fill="#173e33"/><path d="M10 40V19L27 10L44 19V40H10ZM17 40V25H37V40M17 30H37M17 35H37" fill="none" stroke="#c9ff4a" stroke-width="2.5" stroke-linejoin="round"/></svg><div><small>WAREHOUSE INVENTORY</small><h1>倉儲管理系統 <b>V3</b></h1></div></div><button onclick="adminLogin()">管理員登入</button></header><aside>介面復原預覽　·　僅供試操作，重新整理即清空測試內容。未連接正式庫存。</aside><div class="card" id="adminArea" style="display:none">
 
-<div class="card">
-<h2>倉儲管理系統 V3</h2><button onclick="adminLogin()">管理員登入</button><div id="adminArea" style="display:none">
-
-<h3>新增品項</h3>
-<input id="item" placeholder="品項名稱">
-<input id="loc" placeholder="倉庫位置">
-<input id="stock" type="number" placeholder="初始庫存">
-<button onclick="addItem()">新增品項</button>
+<h3>新增品項</h3><div class="fields"><label>品項名稱<input id="item" placeholder="品項名稱"></label>
+<label>倉庫位置<input id="loc" placeholder="倉庫位置"></label>
+<label>初始庫存<input id="stock" type="number" placeholder="初始庫存"></label>
+<button onclick="addItem()">新增品項</button></div>
 
 
-<h3>進貨作業</h3>
-<input id="inItem" placeholder="品項名稱">
-<input id="inQty" type="number" placeholder="進貨數量">
-<button onclick="addStock()">確認進貨</button>
-</div><h3>領用作業</h3>
-<input id="useItem" placeholder="品項名稱">
-<input id="user" placeholder="領用人">
-<input id="qty" type="number" placeholder="領用數量">
-<button onclick="useStock()">確認領用</button>
+<h3>進貨作業</h3><div class="fields"><label>品項名稱<input id="inItem" placeholder="品項名稱"></label>
+<label>進貨數量<input id="inQty" type="number" placeholder="進貨數量"></label>
+<button onclick="addStock()">確認進貨</button></div>
+</div><div class="card hero"><h3>領用作業</h3><div class="fields"><label>品項名稱<input id="useItem" placeholder="品項名稱"></label>
+<label>領用人<input id="user" placeholder="領用人"></label>
+<label>領用數量<input id="qty" type="number" placeholder="領用數量"></label>
+<button onclick="useStock()">確認領用</button></div>
 <div id="syncStatus" class="status"></div>
 </div>
 
 <div class="card">
-<h3>目前庫存</h3>
+<h3>目前庫存<span></span></h3>
 <div class="table-wrap">
 <table>
 <thead>
 <tr><th>品項</th><th>倉庫位置</th><th>前期存貨</th><th>累計進貨</th><th>累計領用</th><th>目前庫存</th><th>操作</th></tr>
 </thead>
 <tbody id="stockTable"></tbody>
-</table>
-</div>
+</table></div><div class="empty"></div>
 </div>
 
 <div class="card">
-<h3>領用歷史紀錄</h3>
+<h3>領用歷史紀錄<span></span></h3>
 <div class="table-wrap">
 <table>
 <thead>
 <tr><th>時間</th><th>品項</th><th>領用人</th><th>領用數量</th><th>操作</th></tr>
 </thead>
 <tbody id="logTable"></tbody>
-</table>
-</div>
+</table></div><div class="empty"></div>
 </div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+</main><dialog id="loginBox" aria-labelledby="loginTitle">
+<form id="loginForm">
+<h3 id="loginTitle">管理員登入</h3>
+<label>管理員密碼<input id="adminPin" type="password" autocomplete="current-password" inputmode="numeric" required pattern="[0-9]{4}" placeholder="請輸入四位數密碼" autofocus></label>
+<p id="loginError" role="alert"></p>
+<footer><button type="button" onclick="loginBox.close()">取消</button><button id="loginSubmit" type="submit">登入</button></footer>
+</form></dialog>
 <script>
-let isAdmin=false;
-let remoteDb=null;
-let remoteRef=null;
-let lastWriteAt=0;
-let hasShownCloudWriteFailure=false;
-const clientId=`client_${Math.random().toString(36).slice(2)}`;
-const syncStatus=document.getElementById('syncStatus');
-const STATUS = {
- localMode: '目前為本機模式（僅此裝置）；填入 Firebase 設定即可手機/電腦同步。請勿把正式設定直接提交到版本庫。',
- cloudMode: '雲端同步中：手機與電腦會自動更新。',
- writeFailed: '雲端寫入失敗，資料已暫存本機。',
- readFailed: '雲端同步失敗，已切換本機模式。',
- configFailed: '雲端設定錯誤，已切換本機模式。'
-};
-
-const firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
-  databaseURL: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
-};
-
-function hasValidFirebaseConfig(config){
- const required=['apiKey','authDomain','databaseURL','projectId','storageBucket','messagingSenderId','appId'];
- const hasAll = required.every((key)=>typeof config[key]==='string' && config[key].trim()!=="");
- if(!hasAll){ return false; }
- return /^https?:\/\//.test(config.databaseURL.trim());
-}
-
-const enableCloudSync = hasValidFirebaseConfig(firebaseConfig);
-
+let isAdmin=false,inventory=[],logs=[];
+const loginBox=document.getElementById('loginBox'), loginForm=document.getElementById('loginForm');
+const pinField=document.getElementById('adminPin'), loginError=document.getElementById('loginError'), submitPin=document.getElementById('loginSubmit');
+let attempt;
 function adminLogin(){
- const p=prompt('請輸入管理密碼');
- if(p==='8787'){
-   isAdmin=true;
-   document.getElementById('adminArea').style.display='block';
-   render();
- }else{
-   alert('密碼錯誤');
+ if(!isAdmin){loginBox.showModal();return}
+ isAdmin=false;
+ document.querySelector('header button').textContent='管理員登入';
+ document.getElementById('adminArea').style.display='none';
+ render();
+}
+loginBox.addEventListener('close',()=>{
+ attempt?.abort();attempt=null;loginForm.reset();loginError.textContent='';submitPin.disabled=false;
+});
+loginForm.addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(!loginBox.open||submitPin.disabled||!loginForm.reportValidity())return;
+ const controller=new AbortController();
+ attempt=controller;submitPin.disabled=true;loginError.textContent='';
+ try{
+  const result=await fetch('/.netlify/functions/warehouse-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:pinField.value}),signal:controller.signal,redirect:'error',cache:'no-store'});
+  if(!loginBox.open||controller!==attempt)return;
+  if(result.status!==204){
+   loginError.textContent=result.status===401?'密碼錯誤，請重新輸入。':result.status===429?'嘗試次數過多，請稍後再試。':'驗證服務暫時無法使用。';
+   pinField.value='';pinField.focus();return;
+  }
+  isAdmin=true;loginBox.close();
+  document.querySelector('header button').textContent='管理員登出';
+  document.getElementById('adminArea').style.display='block';render();
+ }catch{if(controller===attempt)loginError.textContent='連線失敗，請稍後再試。'}
+ finally{if(controller===attempt)submitPin.disabled=false}
+});
+window.addEventListener('pagehide',()=>{if(isAdmin)adminLogin();if(loginBox.open)loginBox.close()});
+function save(){}
+function render(){
+ for(const [i,arr] of [inventory,logs].entries()){
+ const body=document.querySelectorAll('tbody')[i];body.replaceChildren();
+ document.querySelectorAll('h3 span')[i].textContent=arr.length+(i?' 筆紀錄':' 項品項');
+ const empty=document.querySelectorAll('.empty')[i];empty.hidden=!!arr.length;empty.textContent=i?'尚無測試領用紀錄':'尚無測試品項，可用管理員預覽新增';
+ arr.forEach((r,j)=>{const tr=body.insertRow();for(const v of i?[r.time,r.item,r.user,r.qty]:[r.item,r.loc,r.startStock,r.inStock,r.usedStock,r.remain])tr.insertCell().textContent=v;
+ const cell=tr.insertCell();if(isAdmin){const b=document.createElement('button');b.textContent='刪除';b.onclick=()=>i?deleteLog(j):deleteItem(j);cell.append(b)}
+ })
  }
 }
-
-let inventory = [];
-let logs = [];
-
-function readLocal(){
- inventory = JSON.parse(localStorage.getItem('inventory')||'[]');
- logs = JSON.parse(localStorage.getItem('logs')||'[]');
-}
-
-function save(){
- if(enableCloudSync){
-   if(remoteRef){
-     const updatedAt=Date.now();
-     lastWriteAt=updatedAt;
-     remoteRef.set({
-       inventory,
-       logs,
-       updatedAt,
-       updatedBy: clientId
-     }).then(() => {
-       hasShownCloudWriteFailure=false;
-     }).catch((error) => {
-       localStorage.setItem('inventory',JSON.stringify(inventory));
-       localStorage.setItem('logs',JSON.stringify(logs));
-       syncStatus.textContent=STATUS.writeFailed;
-       if(!hasShownCloudWriteFailure){
-         hasShownCloudWriteFailure=true;
-         alert('雲端同步失敗，已暫存本機。請稍後再確認網路或 Firebase 權限設定。');
-       }
-       console.error('Firebase write failed:', error);
-     });
-     return;
-   }
- }
- localStorage.setItem('inventory',JSON.stringify(inventory));
- localStorage.setItem('logs',JSON.stringify(logs));
-}
-
-
 function addStock(){
  if(!isAdmin){ alert('請先登入管理員'); return; }
  const item=document.getElementById('inItem').value.trim();
  const qty=parseInt(document.getElementById('inQty').value||0);
  const row=inventory.find(x=>x.item===item);
  if(!row){ alert('找不到品項'); return; }
- if(qty<=0){ alert('請輸入正確數量'); return; }
+ if(!Number.isSafeInteger(qty)||qty<=0){ alert('請輸入正確數量'); return; }
  row.inStock=(row.inStock||0)+qty; row.remain += qty;
  save();
  render();
@@ -174,7 +116,7 @@ function addItem(){
  const loc=document.getElementById('loc').value.trim();
  const stock=parseInt(document.getElementById('stock').value||0);
 
- if(!item || !loc || stock<=0){
+ if(!item || !loc || !Number.isSafeInteger(stock) || stock<=0){
    alert('請輸入完整資料');
    return;
  }
@@ -192,9 +134,9 @@ function useStock(){
  const row=inventory.find(x=>x.item===item);
 
  if(!row){ alert('找不到品項'); return; }
- if(qty<=0 || qty>row.remain){ alert('庫存不足'); return; }
+ if(!Number.isSafeInteger(qty)||qty<=0 || qty>row.remain){ alert('庫存不足'); return; }
 
- row.usedStock=(row.usedStock||0)+qty; row.remain -= qty;
+ if(!user){alert("請輸入領用人");return} row.usedStock=(row.usedStock||0)+qty; row.remain -= qty;
 
  logs.unshift({
    time:new Date().toLocaleString(),
@@ -225,57 +167,4 @@ function deleteLog(i){
 }
 
 
-function render(){
- document.getElementById('stockTable').innerHTML =
- inventory.map((r,i)=>`<tr>
-<td>${r.item}</td>
-<td>${r.loc}</td>
-<td>${r.startStock||0}</td>
-<td>${r.inStock||0}</td>
-<td>${r.usedStock||0}</td>
-<td>${r.remain}</td>
-<td>${isAdmin?`<button onclick="deleteItem(${i})">🗑️刪除</button>`:""}</td>
-</tr>`).join('');
-
- document.getElementById('logTable').innerHTML =
- logs.map((r,i)=>`<tr><td>${r.time}</td><td>${r.item}</td><td>${r.user}</td><td>${r.qty}</td><td>${isAdmin?`<button onclick="deleteLog(${i})">🗑️刪除</button>`:""}</td></tr>`).join('');
-}
-
-function initSync(){
- if(!enableCloudSync){
-   readLocal();
-   syncStatus.textContent=STATUS.localMode;
-   render();
-   return;
- }
- try{
-   firebase.initializeApp(firebaseConfig);
-   remoteDb = firebase.database();
-   remoteRef = remoteDb.ref('warehouse');
-   syncStatus.textContent=STATUS.cloudMode;
-   remoteRef.on('value', (snapshot) => {
-     const data = snapshot.val() || {};
-     if(data.updatedBy===clientId && data.updatedAt===lastWriteAt){ return; }
-     hasShownCloudWriteFailure=false;
-     inventory = Array.isArray(data.inventory) ? data.inventory : [];
-     logs = Array.isArray(data.logs) ? data.logs : [];
-     render();
-   }, () => {
-     remoteRef.off('value');
-     readLocal();
-     syncStatus.textContent=STATUS.readFailed;
-     render();
-   });
- }catch(e){
-   readLocal();
-   syncStatus.textContent=STATUS.configFailed;
-   console.error('Firebase init failed:', e);
-   render();
- }
-}
-
-initSync();
-</script>
-
-</body>
-</html>
+render()</script></body></html>

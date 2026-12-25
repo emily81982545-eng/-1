@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "name": "warehouse-preview",
+  "dependencies": {
+    "@netlify/database": "latest"
+  }
+}
