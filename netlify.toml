@@ -24,6 +24,10 @@ let db,pool
     if (!check.rows[0].present) { console.log('Warehouse preview check:',name,'absent'); continue }
     const result=await db.query('SELECT count(*) AS n FROM public.'+name)
     console.log('Warehouse preview check:',name,result.rows[0].n)
+    if(name==='inventory_items'){
+      const counts=await db.query("SELECT count(*) FILTER (WHERE total_issued > 0) AS used, count(*) FILTER (WHERE name ~ '文宣|摺頁|折頁|導覽|園區|客家|手冊|明信片|簡介|海報') AS matches, count(*) FILTER (WHERE updated_at >= DATE '2026-07-27') AS recent FROM public.inventory_items")
+      console.log('Warehouse summary counts',JSON.stringify(counts.rows[0]))
+    }
   }
   await db.query('ROLLBACK')
 })().catch(err=>console.log('Warehouse preview check failed',String(err.code||'unknown').slice(0,12))).finally(()=>{db?.release();pool?.end()})
